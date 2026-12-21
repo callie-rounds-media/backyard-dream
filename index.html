@@ -178,17 +178,18 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 #lead,#gets,#time,#invest{--mute:rgba(255,255,255,.86)}.card{background:rgba(8,10,20,.84)}.track:before{background:rgba(255,255,255,.4)}
 @media (min-width:901px){#beat{align-items:flex-end}#beat h2{margin:0;max-width:none;font-size:clamp(32px,3.5vw,58px)}#beat .inner{padding:0 var(--pad) 64px}#beat .shade{background:linear-gradient(0deg,rgba(5,5,7,.82),rgba(5,5,7,.4) 22%,rgba(5,5,7,0) 40%)}}
 @media (max-width:640px){.cl{width:170vw;height:76vw}#land{height:30vh}#sky:after{background:rgba(6,8,18,.36)}}#hero .who{font-size:clamp(20px,2.2vw,32px);font-weight:300;letter-spacing:-.01em;margin-top:26px}
+.lock{display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .4s}.bar.past .lock{opacity:1}.bar .lock .av{width:26px;height:26px;border-radius:50%;object-fit:cover}.lock b{font-weight:400;font-size:14px}.lock i{font-style:normal;opacity:.8}.duet{display:flex;align-items:center;gap:24px;margin-bottom:34px}.person{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff}.ring{width:92px;height:92px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5);flex:none}.ring img{width:100%;height:100%;border-radius:50%;border:3px solid #14101a;object-fit:cover}.nm b{display:block;font-weight:400;font-size:clamp(22px,2.1vw,30px);letter-spacing:-.02em;line-height:1.15}.nm em{display:flex;align-items:center;gap:7px;font-style:normal;font-size:16px;color:rgba(255,255,255,.88);margin-top:4px}.ig{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9}.ig .dot{fill:#fff;stroke:none}.duet .x{font-size:34px;font-weight:200}.duet .vv{height:clamp(24px,2.5vw,36px);width:auto}@media (max-width:640px){.duet{gap:13px;margin-bottom:16px}.person{gap:11px}.ring{width:60px;height:60px;padding:2px}.ring img{border-width:2px}.nm b{font-size:19px}.nm em{font-size:14px;margin-top:1px}.ig{width:16px;height:16px}.duet .x{font-size:24px}.duet .vv{height:21px}}
 @media (max-width:640px){#hero .bg{overflow:hidden;aspect-ratio:2/3.004}}
 </style>
 </head>
 <body>
 <div id="sky"><div id="air"></div><canvas class="cl" data-y="62" data-s="1.5" data-x="46"></canvas><canvas class="cl" data-y="120" data-s="1.15" data-x="-16"></canvas><canvas class="cl" data-y="150" data-s="1.7" data-x="38"></canvas><canvas class="cl" data-y="205" data-s="1.9" data-x="-8"></canvas><svg id="land" viewBox="0 0 1440 420" preserveAspectRatio="none"><path fill="#b9693f" opacity=".55" d="M0 150C120 128 190 96 300 104s150 44 260 34 160-66 270-60 170 62 280 56 210-44 330-38v324H0z"/><path fill="#8a432c" opacity=".8" d="M0 222c150-20 240-46 380-34s210 42 350 30 220-50 350-40 220 40 360 24v218H0z"/><path fill="#4a2019" d="M0 296c240-18 470-12 720-4s480 2 720-12v140H0z"/></svg></div>
 <div class="progress" id="progress"></div>
-<div class="bar" id="bar"><img src="assets/vavada.svg" alt="Vavada"><span>The Backyard Dream</span></div>
+<div class="bar" id="bar"><div class="lock"><img class="av" src="assets/lead-ig.jpg" alt=""><b>Callie Rounds</b><i>×</i><img src="assets/vavada.svg" alt="Vavada"></div><span>The Backyard Dream</span></div>
 
 <section class="slide" id="hero">
   <div class="frame"><div class="bg"><picture><source media="(max-width:640px)" srcset="assets/hero-m.jpg"><img src="assets/hero.jpg" alt="Concept render: a giant Vavada slip and slide and a party in the Arizona desert, with a Skyvan and skydivers above"></picture></div><div class="shade"></div></div>
-  <div class="inner"><h1><span class="split">The Backyard</span><br><span class="split">Dream.</span></h1><p class="who">Callie Rounds × Vavada</p></div>
+  <div class="inner"><div class="duet"><a class="person" href="https://www.instagram.com/callie.rounds/" target="_blank" rel="noopener" aria-label="Callie Rounds on Instagram"><span class="ring"><img src="assets/lead-ig.jpg" alt="Callie Rounds"></span><span class="nm"><b>Callie Rounds</b><em><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1.2" class="dot"/></svg>@callie.rounds</em></span></a><span class="x">×</span><img class="vv" src="assets/vavada.svg" alt="Vavada"></div><h1><span class="split">The Backyard</span><br><span class="split">Dream.</span></h1></div>
   <div class="scrollcue">Scroll</div>
 </section>
 
@@ -283,5 +284,6 @@ function fall(){const vh=innerHeight,a=$('#lead').offsetTop-vh*.5,b=$('#close').
  air.style.transform='translateY('+(-p*200)+'vh)';land.style.transform='translateY('+((1-e)*101)+'%)';cls.forEach(c=>c.style.transform='translateY('+(+c.dataset.y-p*150*c.dataset.s)+'vh)')}
 addEventListener('scroll',fall,{passive:true});addEventListener('resize',fall);addEventListener('load',()=>{window.ScrollTrigger&&ScrollTrigger.refresh();fall()});fall();
 </script>
+<script>addEventListener('scroll',()=>{const y=scrollY,v=innerHeight;document.getElementById('bar').classList.toggle('past',y>v*.6)},{passive:true})</script>
 </body>
 </html>
