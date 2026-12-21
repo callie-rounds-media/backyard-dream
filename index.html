@@ -214,6 +214,29 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 
 <section id="story"><div class="st-stage"><div class="st-head"><div class="eyebrow">How the day unfolds</div><h2>A pool party in the desert, <span class="grad">two miles high.</span></h2></div><div class="st-track"><div class="st-p"><div class="st-cap"><em>01</em><b>The party starts in the desert</b><p>A glossy black Vavada slip and slide cuts across the Arizona desert, the DJ is playing under red Vavada flags, and the pool floats are already everywhere.</p></div><figure><img src="assets/st-party.jpg" alt="Concept render: guests dancing beside the Vavada slip and slide in the Arizona desert" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>02</em><b>Boarding with pool floats</b><p>On the airstrip the crew walks up the ramp of the Vavada plane carrying unicorns, flamingos, ducks and rubber rings.</p></div><figure><img src="assets/st-board.jpg" alt="Concept render: the crew walking to the Vavada Skyvan carrying giant pool inflatables" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>03</em><b>The plane is a water slide</b><p>Inside, a wet black Vavada slide runs down the cabin floor and straight out of the open ramp into the sky.</p></div><figure><img src="assets/st-cabin.jpg" alt="Concept render: inside the plane, a wet black Vavada slide runs out of the open ramp" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>04</em><b>Two miles up, they slide out</b><p>One by one they ride the slide out of the plane on their inflatables, swans and flamingos and all.</p></div><figure><img src="assets/st-exit.jpg" alt="Concept render: the crew riding pool inflatables down the Vavada slide and out of the plane" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>05</em><b>Everyone goes at once</b><p>Superman dives, rafts tipping over the edge, rubber rings tumbling backwards. Nobody leaves the same way twice.</p></div><figure><img src="assets/st-exit3.jpg" alt="Concept render: five people leaving the plane in five different ways on pool inflatables" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>06</em><b>Freefall on a flamingo</b><p>A minute of freefall still holding on, the desert spread out two miles below.</p></div><figure><img src="assets/st-freefall.jpg" alt="Concept render: skydivers tumbling through the sky holding giant pool inflatables" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>07</em><b>Aiming for the slide</b><p>Under canopy they line up on the slip and slide and land in a burst of spray right in front of the party.</p></div><figure><img src="assets/st-land.jpg" alt="Concept render: a skydiver landing on the Vavada slip and slide in front of the crowd" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>08</em><b>Until the sun goes down</b><p>The jumpers join the party and the slide stays busy until the desert turns gold.</p></div><figure><img src="assets/st-sunset.jpg" alt="Concept render: the crew racing down the Vavada slide at sunset" loading="lazy"></figure></div></div><div class="st-bar"><i></i></div></div></section>
 
+<section class="pwall" id="party-wall" aria-label="Concept renders of the sunset party">
+<style>
+.pwall{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;perspective:1400px}
+.pwall .pw-cap{position:absolute;left:var(--pad);right:var(--pad);top:10vh;z-index:5;max-width:900px;text-shadow:0 2px 30px rgba(0,0,0,.7)}
+.pwall .pw-wall{position:absolute;left:-20%;right:-20%;top:34%;display:flex;flex-direction:column;gap:14px;transform:rotateX(16deg) rotateZ(-5deg);transform-origin:50% 40%}
+.pwall .pw-row{display:flex;gap:14px;width:max-content;will-change:transform}
+.pwall .pw-row img{width:clamp(210px,25vw,400px);aspect-ratio:3/2;object-fit:cover;border-radius:10px;flex:none;display:block}
+.pwall .pw-wall{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 80%,transparent 100%)}
+@media (max-width:640px){.pwall .pw-wall{top:36%}.pwall .pw-row img{width:46vw}}
+</style>
+<div class="pw-cap"><div class="eyebrow">The party</div><h2>The desert turns gold, <span class="grad">and the party is just getting started.</span></h2></div>
+<div class="pw-wall"></div>
+<script>
+(function(){const S=['dj','cheers','dance','floats','wide','bar'],A=['Concept render: the DJ at the black Vavada booth at sunset','Concept render: friends clinking cocktails at sunset','Concept render: a guest dancing in the golden light','Concept render: guests lounging on giant pool inflatables at sunset','Concept render: the whole desert party from above at sunset','Concept render: guests at the Vavada bar at sunset'];
+const wall=document.querySelector('#party-wall .pw-wall'),rows=[0,1,2].map(r=>{const row=document.createElement('div');row.className='pw-row';
+ const o=S.map((_,i)=>(i*(r+1)+r*2)%S.length);[...o,...o,...o].forEach(i=>{const im=new Image();im.src='assets/party/'+S[i]+'.jpg';im.alt=A[i];im.loading='lazy';row.appendChild(im)});wall.appendChild(row);return row});
+let on=false,t=0,last=performance.now();new IntersectionObserver(e=>on=e[0].isIntersecting,{threshold:.1}).observe(document.getElementById('party-wall'));
+const m=(x,n)=>((x%n)+n)%n;
+(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(on)t+=dt;
+ rows.forEach((row,r)=>{const third=row.scrollWidth/3,x=m(t*(26+r*6),third);row.style.transform='translateX('+(r%2?-x-third:x-2*third)+'px)'});requestAnimationFrame(loop)})(performance.now());})();
+</script>
+</section>
+
 <section class="slide" id="lead"><div class="inner">
   <div><div class="eyebrow r">Led by</div><h2 class="r d1">Callie <span class="grad">Rounds.</span></h2>
   <p class="lead r d2">Extreme sports athlete, licensed skydiver and creator, filming in places most people never get to see.</p>
