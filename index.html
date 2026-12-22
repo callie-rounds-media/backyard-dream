@@ -230,7 +230,7 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 <script>
 (function(){const RW=[[['slide','Concept render: a guest racing down the Vavada slip and slide at sunset'],['cheers','Concept render: friends clinking cocktails at sunset'],['dance','Concept render: a guest dancing in the golden light'],['floats','Concept render: guests lounging on giant pool inflatables at sunset']],[['wide','Concept render: the whole desert party from above at sunset'],['bar','Concept render: guests at the Vavada bar at sunset'],['sparklers','Concept render: friends dancing with sparklers under string lights'],['lookup','Concept render: guests cheering as skydivers drift down over the party']]];
 const wall=document.querySelector('#party-wall .pw-wall'),rows=RW.map((set,r)=>{const row=document.createElement('div');row.className='pw-row';
- [...set,...set,...set,...set].forEach(([f,a])=>{const im=new Image();im.src='assets/party/'+f+'.jpg';im.alt=a;im.loading='lazy';row.appendChild(im)});wall.appendChild(row);return row});
+ [...set,...set,...set,...set].forEach(([f,a])=>{const im=new Image();im.src='assets/party/'+f+'.jpg?v=2';im.alt=a;row.appendChild(im)});wall.appendChild(row);return row});
 let on=false,t=0,last=performance.now();new IntersectionObserver(e=>on=e[0].isIntersecting,{threshold:.1}).observe(document.getElementById('party-wall'));
 const m=(x,n)=>((x%n)+n)%n;
 (function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(on)t+=dt;
