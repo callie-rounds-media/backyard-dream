@@ -220,16 +220,18 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 .pwall .pw-cap{position:absolute;left:var(--pad);right:var(--pad);top:10vh;z-index:5;max-width:900px;text-shadow:0 2px 30px rgba(0,0,0,.7)}
 .pwall .pw-wall{position:absolute;left:-20%;right:-20%;top:34%;display:flex;flex-direction:column;gap:14px;transform:rotateX(16deg) rotateZ(-5deg);transform-origin:50% 40%}
 .pwall .pw-row{display:flex;gap:14px;width:max-content;will-change:transform}
-.pwall .pw-row img{width:clamp(210px,25vw,400px);aspect-ratio:3/2;object-fit:cover;border-radius:10px;flex:none;display:block}
+.pwall .pw-row img{width:clamp(240px,29vw,470px);aspect-ratio:3/2;object-fit:cover;border-radius:10px;flex:none;display:block}
 .pwall .pw-wall{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 80%,transparent 100%)}
-@media (max-width:640px){.pwall .pw-wall{top:36%}.pwall .pw-row img{width:46vw}}
+@media (max-width:640px){.pwall{height:84svh;min-height:600px}.pwall .pw-wall{top:34%}.pwall .pw-row img{width:72vw}}
+
+#time{position:relative;overflow:hidden}#time .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}#time .shade{background:linear-gradient(0deg,rgba(5,5,7,.9) 0%,rgba(5,5,7,.6) 45%,rgba(5,5,7,.4) 100%)}#time .inner{position:relative;z-index:2}
 </style>
 <div class="pw-cap"><div class="eyebrow">The party</div><h2>The desert turns gold, <span class="grad">and the party is just getting started.</span></h2></div>
 <div class="pw-wall"></div>
 <script>
-(function(){const S=['slide','cheers','dance','floats','wide','bar'],A=['Concept render: the crew racing down the Vavada slide at sunset','Concept render: friends clinking cocktails at sunset','Concept render: a guest dancing in the golden light','Concept render: guests lounging on giant pool inflatables at sunset','Concept render: the whole desert party from above at sunset','Concept render: guests at the Vavada bar at sunset'];
-const wall=document.querySelector('#party-wall .pw-wall'),rows=[0,1,2].map(r=>{const row=document.createElement('div');row.className='pw-row';
- const o=S.map((_,i)=>(i*(r+1)+r*2)%S.length);[...o,...o,...o].forEach(i=>{const im=new Image();im.src='assets/party/'+S[i]+'.jpg';im.alt=A[i];im.loading='lazy';row.appendChild(im)});wall.appendChild(row);return row});
+(function(){const RW=[[['slide','Concept render: a guest racing down the Vavada slip and slide at sunset'],['cheers','Concept render: friends clinking cocktails at sunset'],['dance','Concept render: a guest dancing in the golden light'],['floats','Concept render: guests lounging on giant pool inflatables at sunset']],[['wide','Concept render: the whole desert party from above at sunset'],['bar','Concept render: guests at the Vavada bar at sunset'],['sparklers','Concept render: friends dancing with sparklers under string lights'],['lookup','Concept render: guests cheering as skydivers drift down over the party']]];
+const wall=document.querySelector('#party-wall .pw-wall'),rows=RW.map((set,r)=>{const row=document.createElement('div');row.className='pw-row';
+ [...set,...set,...set].forEach(([f,a])=>{const im=new Image();im.src='assets/party/'+f+'.jpg';im.alt=a;im.loading='lazy';row.appendChild(im)});wall.appendChild(row);return row});
 let on=false,t=0,last=performance.now();new IntersectionObserver(e=>on=e[0].isIntersecting,{threshold:.1}).observe(document.getElementById('party-wall'));
 const m=(x,n)=>((x%n)+n)%n;
 (function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(on)t+=dt;
@@ -255,7 +257,7 @@ const m=(x,n)=>((x%n)+n)%n;
   </div>
 </div></section>
 
-<section class="slide" id="time"><div class="inner">
+<section class="slide" id="time"><div class="bg"><img src="assets/time.jpg" alt="Concept render: the crew boarding the Vavada plane on the desert airstrip with their pool floats" loading="lazy"></div><div class="shade"></div><div class="inner">
   <div class="eyebrow r">Timeline</div><h2 class="r d1">From green light <span class="grad">to takeoff.</span></h2>
   <div class="track r d2"><div class="fill"></div><div class="stop"><i></i><em>By January 5th, 2027</em><b>Green light</b><span>Approval starts the build and locks the plane.</span></div><div class="stop"><i></i><em>End of February 2027</em><b>Takeoff</b><span>In the Arizona desert, from day into sunset.</span></div></div>
 </div></section>
