@@ -199,12 +199,13 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 html,body{overscroll-behavior-x:none}
 /* photos melt into the sky around the price */
 #time .bg,#time .shade{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 24%,#000 58%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 24%,#000 58%,transparent 100%)}#close{-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.35) 12%,#000 36%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.35) 12%,#000 36%)}
+.bar .lock{margin-right:auto}.back{display:inline-flex;flex:none;align-items:center;justify-content:center;width:34px;height:34px;margin:0 10px 0 -8px;border-radius:50%;color:#fff;opacity:.9;transition:background .2s}.back:hover{background:rgba(255,255,255,.12)}.back svg{width:22px;height:22px}
 </style>
 </head>
 <body>
 <div id="sky"><div id="air"></div><canvas class="cl" data-y="62" data-s="1.5" data-x="46"></canvas><canvas class="cl" data-y="120" data-s="1.15" data-x="-16"></canvas><canvas class="cl" data-y="150" data-s="1.7" data-x="38"></canvas><canvas class="cl" data-y="205" data-s="1.9" data-x="-8"></canvas><svg id="land" viewBox="0 0 1440 420" preserveAspectRatio="none"><path fill="#b9693f" opacity=".55" d="M0 150C120 128 190 96 300 104s150 44 260 34 160-66 270-60 170 62 280 56 210-44 330-38v324H0z"/><path fill="#8a432c" opacity=".8" d="M0 222c150-20 240-46 380-34s210 42 350 30 220-50 350-40 220 40 360 24v218H0z"/><path fill="#4a2019" d="M0 296c240-18 470-12 720-4s480 2 720-12v140H0z"/></svg></div>
 <div class="progress" id="progress"></div>
-<div class="bar" id="bar"><div class="lock"><img class="av" src="assets/lead-ig.jpg?v=b4942f16" alt=""><b>Callie Rounds</b><i>×</i><img src="assets/vavada.svg?v=4ae1bcf0" alt="Vavada"></div><span>The Backyard Dream</span></div>
+<div class="bar" id="bar"><a class="back" href="https://callierounds.com/vavada/" aria-label="Back to all concepts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><div class="lock"><img class="av" src="assets/lead-ig.jpg?v=b4942f16" alt=""><b>Callie Rounds</b><i>×</i><img src="assets/vavada.svg?v=4ae1bcf0" alt="Vavada"></div><span>The Backyard Dream</span></div>
 
 <section class="slide" id="hero">
   <div class="frame"><div class="bg"><picture><source media="(max-width:640px)" srcset="assets/hero-m.jpg?v=a86d03d8"><img src="assets/hero.jpg?v=209b8da7" alt="Concept render: a giant Vavada slip and slide and a party in the Arizona desert, with a Skyvan and skydivers above"></picture></div><div class="shade"></div></div>
